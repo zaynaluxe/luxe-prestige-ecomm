@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - ZaynaLuxe</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a2e;
+            color: white;
+        }
+        .btn {
+            background: #d4af37;
+            color: #1a1a2e;
+            border: none;
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .btn:hover {
+            background: #f8e7b4;
+        }
+        .info {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid #d4af37;
+        }
+        pre {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            max-height: 400px;
+        }
+        h1 {
+            color: #d4af37;
+        }
+        h2 {
+            color: #f8e7b4;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 ZaynaLuxe - Outil de Test</h1>
+    
+    <div class="info">
+        <h2>📊 État actuel du localStorage</h2>
+        <p><strong>Produits :</strong> <span id="productCount">-</span></p>
+        <p><strong>Commandes :</strong> <span id="orderCount">-</span></p>
+    </div>
+
+    <h2>🔄 Actions Rapides</h2>
+    <button class="btn" onclick="initializeProducts()">✅ Initialiser les Produits par Défaut</button>
+    <button class="btn" onclick="showProducts()">👁️ Voir les Produits</button>
+    <button class="btn" onclick="clearAll()">🗑️ Effacer Tout</button>
+    <button class="btn" onclick="window.location.href='admin.html'">🔐 Ouvrir Admin</button>
+    <button class="btn" onclick="window.location.href='index.html'">🏠 Ouvrir Site</button>
+
+    <div id="output"></div>
+
+    <script>
+        const defaultProducts = [
+            {
+                id: 1,
+                name: 'Caftan Brodé Premium',
+                price: 1200,
+                image: 'https://images.unsplash.com/photo-1609709295948-17d77cb2a69b?w=400',
+                description: 'Caftan traditionnel marocain avec broderie artisanale en fil d\'or'
+            },
+            {
+                id: 2,
+                name: 'Babouches Cuir Noble',
+                price: 350,
+                image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400',
+                description: 'Babouches en cuir véritable fait main avec finitions luxueuses'
+            },
+            {
+                id: 3,
+                name: 'Plateau Argenté Gravé',
+                price: 850,
+                image: 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=400',
+                description: 'Plateau de service en argent massif gravé selon la tradition'
+            },
+            {
+                id: 4,
+                name: 'Théière Marocaine Prestige',
+                price: 450,
+                image: 'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=400',
+                description: 'Théière traditionnelle en argent ciselé à la main'
+            }
+        ];
+
+        function updateStatus() {
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            
+            document.getElementById('productCount').textContent = products.length;
+            document.getElementById('orderCount').textContent = orders.length;
+        }
+
+        function initializeProducts() {
+            localStorage.setItem('products', JSON.stringify(defaultProducts));
+            updateStatus();
+            showMessage('✅ Produits initialisés avec succès! Vous avez maintenant 4 produits.', 'success');
+        }
+
+        function showProducts() {
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const output = document.getElementById('output');
+            
+            if (products.length === 0) {
+                output.innerHTML = `
+                    <div class="info">
+                        <h2>⚠️ Aucun produit trouvé</h2>
+                        <p>Cliquez sur "Initialiser les Produits par Défaut" pour ajouter les 4 produits de base.</p>
+                    </div>
+                `;
+            } else {
+                output.innerHTML = `
+                    <div class="info">
+                        <h2>📦 Produits dans le localStorage (${products.length})</h2>
+                        <pre>${JSON.stringify(products, null, 2)}</pre>
+                    </div>
+                `;
+            }
+        }
+
+        function clearAll() {
+            if (confirm('⚠️ Voulez-vous vraiment supprimer TOUTES les données?')) {
+                localStorage.clear();
+                updateStatus();
+                document.getElementById('output').innerHTML = '';
+                showMessage('🗑️ Toutes les données ont été supprimées.', 'warning');
+            }
+        }
+
+        function showMessage(message, type) {
+            const output = document.getElementById('output');
+            const color = type === 'success' ? '#4caf50' : '#ffc107';
+            output.innerHTML = `
+                <div class="info" style="border-color: ${color}; background: rgba(${type === 'success' ? '76, 175, 80' : '255, 193, 7'}, 0.1);">
+                    <h2>${message}</h2>
+                </div>
+            `;
+        }
+
+        // Update status on load
+        updateStatus();
+        
+        // Show products by default
+        showProducts();
+    </script>
+</body>
+</html>

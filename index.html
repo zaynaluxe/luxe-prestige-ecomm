@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZaynaLuxe - Artisanat Marocain de Luxe</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">✦ ZAYNALUXE ✦</h1>
+                <nav class="main-nav">
+                    <a href="#home" class="nav-link active">Accueil</a>
+                    <a href="#about" class="nav-link">À Propos</a>
+                    <a href="#collection" class="nav-link">Collection</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </nav>
+                <div class="header-actions">
+                    <button id="cartBtn" class="btn-cart">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span id="cartCount">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title" data-aos="fade-down">Artisanat Marocain de Luxe</h2>
+                <p class="hero-subtitle" data-aos="fade-up">L'Excellence de la Tradition Marocaine</p>
+                <button class="btn-hero" onclick="document.getElementById('productSection').scrollIntoView({behavior: 'smooth'})">
+                    Découvrir la Collection
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section with Slides -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">À Propos de ZaynaLuxe</h2>
+            <div class="about-slider">
+                <div class="slide-container">
+                    <div class="slide active">
+                        <div class="slide-content">
+                            <div class="slide-image">
+                                <img src="https://images.unsplash.com/photo-1609709295948-17d77cb2a69b?w=600" alt="Notre Histoire">
+                            </div>
+                            <div class="slide-text">
+                                <h3>Notre Histoire</h3>
+                                <p>Depuis plus de trois générations, ZaynaLuxe perpétue l'art ancestral de l'artisanat marocain. Notre maison célèbre le savoir-faire exceptionnel des artisans du royaume, en créant des pièces uniques qui allient tradition et raffinement contemporain.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div class="slide-content">
+                            <div class="slide-image">
+                                <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=600" alt="Notre Engagement">
+                            </div>
+                            <div class="slide-text">
+                                <h3>Notre Engagement</h3>
+                                <p>Chaque création ZaynaLuxe est le fruit d'un travail minutieux et passionné. Nous nous engageons à préserver les techniques traditionnelles tout en innovant pour satisfaire les goûts les plus exigeants. L'authenticité et la qualité sont au cœur de notre démarche.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div class="slide-content">
+                            <div class="slide-image">
+                                <img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=600" alt="Excellence">
+                            </div>
+                            <div class="slide-text">
+                                <h3>Excellence & Luxe</h3>
+                                <p>ZaynaLuxe symbolise l'excellence marocaine à travers le monde. Nos créations ornent les plus belles demeures et sont appréciées par une clientèle internationale en quête d'authenticité et de prestige. Chaque pièce raconte une histoire, celle du Maroc éternel.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="slide-btn prev" onclick="changeSlide(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="slide-btn next" onclick="changeSlide(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="slide-indicators">
+                    <span class="indicator active" onclick="goToSlide(0)"></span>
+                    <span class="indicator" onclick="goToSlide(1)"></span>
+                    <span class="indicator" onclick="goToSlide(2)"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection Slider Section -->
+    <section id="collection" class="collection-section">
+        <div class="container">
+            <h2 class="section-title">Notre Collection Signature</h2>
+            <div class="collection-slider">
+                <div class="collection-slide-container">
+                    <div class="collection-slide active">
+                        <div class="collection-card">
+                            <img src="https://images.unsplash.com/photo-1609709295948-17d77cb2a69b?w=800" alt="Collection Caftans">
+                            <div class="collection-info">
+                                <h3>Caftans de Luxe</h3>
+                                <p>Des pièces d'exception brodées à la main avec des fils d'or et d'argent</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="collection-slide">
+                        <div class="collection-card">
+                            <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=800" alt="Collection Plateaux">
+                            <div class="collection-info">
+                                <h3>Art de la Table</h3>
+                                <p>Plateaux et accessoires en argent massif gravés selon la tradition</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="collection-slide">
+                        <div class="collection-card">
+                            <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=800" alt="Collection Babouches">
+                            <div class="collection-info">
+                                <h3>Chaussures Artisanales</h3>
+                                <p>Babouches en cuir noble fait main avec finitions premium</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="collection-slide">
+                        <div class="collection-card">
+                            <img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=800" alt="Collection Théières">
+                            <div class="collection-info">
+                                <h3>Argenterie Précieuse</h3>
+                                <p>Théières et services à thé en argent ciselé à la perfection</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="collection-btn prev" onclick="changeCollectionSlide(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="collection-btn next" onclick="changeCollectionSlide(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="productSection" class="main-content">
+        <div class="container">
+            <h2 class="section-title">Nos Produits Exclusifs</h2>
+            <div id="productGrid" class="product-grid"></div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Contactez-Nous</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Adresse</h4>
+                            <p>Boulevard Mohammed V<br>Casablanca, Maroc</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Téléphone</h4>
+                            <p>+212 5XX-XXXXXX</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>contact@zaynaluxe.ma</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Horaires</h4>
+                            <p>Lun - Sam: 9h00 - 19h00<br>Dimanche: Fermé</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper">
+                    <form id="contactForm" class="contact-form">
+                        <div class="form-group">
+                            <input type="text" placeholder="Votre Nom" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Votre Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Votre Téléphone" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Votre Message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Envoyer le Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer with Social Links -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>✦ ZAYNALUXE ✦</h3>
+                    <p>L'excellence de l'artisanat marocain depuis 1950</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#home">Accueil</a></li>
+                        <li><a href="#about">À Propos</a></li>
+                        <li><a href="#collection">Collection</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Suivez-Nous</h4>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com" target="_blank" class="social-link instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.facebook.com" target="_blank" class="social-link facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.tiktok.com" target="_blank" class="social-link tiktok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="https://www.whatsapp.com" target="_blank" class="social-link whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ZaynaLuxe. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Mon Panier</h2>
+                <button class="close-modal" id="closeCart">✕</button>
+            </div>
+            <div id="cartItems" class="cart-items"></div>
+            <div class="cart-total">
+                <h3>Total: <span id="cartTotal">0</span> MAD</h3>
+            </div>
+            
+            <!-- Order Form -->
+            <div id="orderFormSection" class="order-form-section">
+                <h3>Informations de livraison</h3>
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label>Nom complet</label>
+                        <input type="text" id="customerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Numéro de téléphone</label>
+                        <input type="tel" id="customerPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Ville</label>
+                        <input type="text" id="customerCity" required>
+                    </div>
+                    <button type="submit" class="btn-primary btn-order">Commander</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
